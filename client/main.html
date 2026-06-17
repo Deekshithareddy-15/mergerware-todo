@@ -1,0 +1,93 @@
+<head>
+  <title>MergerWare Todo</title>
+</head>
+
+<body>
+  <div class="container">
+    <h1> MergerWare Task Manager</h1>
+
+    <p class="subtitle">
+      Organize • Categorize • Prioritize
+    </p>
+
+    <p class="drag-hint">
+      ☰ Use the drag handle to reorder tasks
+    </p>
+
+    <div class="stats">
+      Total Tasks: {{taskCount}}
+    </div>
+
+    <form class="task-form">
+      <input
+        type="text"
+        name="text"
+        placeholder="Enter task..."
+        required
+      />
+
+      <select name="category">
+        <option value="Work">Work</option>
+        <option value="Personal">Personal</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+
+      <button type="submit">
+        ➕ Add
+      </button>
+    </form>
+
+    {{#if hasTasks}}
+      <ul id="tasks" class="task-list">
+        {{#each tasks}}
+          <li
+            data-id="{{_id}}"
+            class="{{#if checked}}completed{{/if}}"
+          >
+            <div class="drag-handle">
+              ☰
+            </div>
+
+            <div class="left">
+              <input
+                type="checkbox"
+                class="toggle-checked"
+                checked="{{checked}}"
+              />
+            </div>
+
+            <div class="middle">
+              {{text}}
+
+              {{#if isWork category}}
+                <span class="badge work">Work</span>
+              {{/if}}
+
+              {{#if isPersonal category}}
+                <span class="badge personal">Personal</span>
+              {{/if}}
+
+              {{#if isUrgent category}}
+                <span class="badge urgent">Urgent</span>
+              {{/if}}
+            </div>
+
+            <button class="delete-task">
+              🗑
+            </button>
+          </li>
+        {{/each}}
+      </ul>
+    {{else}}
+      <div class="empty-state">
+        📝 No tasks available.
+        <br />
+        Create one to get started.
+      </div>
+    {{/if}}
+
+    <div class="footer">
+      Built using Meteor.js, Blaze and SortableJS
+    </div>
+  </div>
+</body>
